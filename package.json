@@ -1,0 +1,10 @@
+{
+  "name": "classic-snake-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone classic Snake game",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

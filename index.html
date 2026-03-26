@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic Snake</title>
+    <meta name="description" content="Internal multiplayer Snake game with shared leaderboard." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="machine flow-shell">
+        <div class="machine-top">
+          <p class="eyebrow">Internal Tournament</p>
+          <h1>Classic Snake</h1>
+        </div>
+
+        <nav class="step-nav" aria-label="Game steps">
+          <span class="step-pill is-active" id="stepRegister">1. Check-in</span>
+          <span class="step-pill" id="stepGame">2. Game</span>
+          <span class="step-pill" id="stepLeaderboard">3. Leaderboard</span>
+        </nav>
+
+        <section class="page-step" id="registerPage">
+          <section class="panel-stack">
+            <section class="player-panel flow-panel">
+              <label class="name-field">
+                <span>Enter your name</span>
+                <input id="playerName" type="text" maxlength="80" placeholder="For example: Tiffany / Joe / Gary" />
+              </label>
+              <button class="primary-button" id="startButton" type="button">Start Game</button>
+            </section>
+
+            <section class="status-panel flow-panel">
+              <p id="registerStatus">Check in with your name first. You will have 3 lives total.</p>
+            </section>
+
+            <section class="flow-panel rules-panel">
+              <div class="leaderboard-heading">
+                <p class="eyebrow">Rules</p>
+                <h2>How It Works</h2>
+              </div>
+              <ul class="rules">
+                <li>Each player has 3 lives total across the shared company leaderboard.</li>
+                <li>Eat pizza to grow and increase your score.</li>
+                <li>Board edges and stone walls block movement but do not end a life.</li>
+                <li>Ghosts are fatal, and hitting your own body is also fatal.</li>
+                <li>After all lives are used, your total score appears in the shared ranking.</li>
+                <li>If total scores are tied, the player who started earlier ranks higher.</li>
+              </ul>
+            </section>
+          </section>
+        </section>
+
+        <section class="page-step is-hidden" id="gamePage">
+          <section class="snake-panel">
+            <section class="hud snake-hud hud--four">
+              <article class="hud-card">
+                <span>Player</span>
+                <strong id="playerValue">-</strong>
+              </article>
+              <article class="hud-card">
+                <span>Life Score</span>
+                <strong id="scoreValue">0</strong>
+              </article>
+              <article class="hud-card">
+                <span>Total Score</span>
+                <strong id="totalScoreValue">0</strong>
+              </article>
+              <article class="hud-card">
+                <span>Lives Left</span>
+                <strong id="livesValue">3</strong>
+              </article>
+            </section>
+
+            <section class="snake-board-wrap">
+              <div class="snake-board" id="snakeBoard" aria-label="Snake board" role="grid"></div>
+            </section>
+
+            <section class="controls snake-actions">
+              <button class="primary-button" id="restartButton" type="button">Restart Life</button>
+              <button class="ghost-button" id="pauseButton" type="button">Pause</button>
+            </section>
+
+            <section class="status-panel">
+              <p id="snakeStatus">Loading player...</p>
+            </section>
+          </section>
+        </section>
+
+        <section class="page-step is-hidden" id="leaderboardPage">
+          <section class="flow-panel leaderboard-panel">
+            <div class="leaderboard-heading">
+              <p class="eyebrow">Shared Ranking</p>
+              <h2>Total Score</h2>
+            </div>
+            <ol class="leaderboard-list leaderboard-list--full" id="leaderboardList"></ol>
+          </section>
+
+          <section class="status-panel flow-panel">
+            <p id="leaderboardStatus">Loading rankings...</p>
+          </section>
+
+          <div class="page-actions">
+            <button class="ghost-button" id="playAgainButton" type="button">Play Again</button>
+            <button class="ghost-button" id="changePlayerButton" type="button">Change Player</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="snake-logic.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
